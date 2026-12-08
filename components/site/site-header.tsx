@@ -28,7 +28,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card/90 shadow-[0_1px_3px_rgb(16_24_40/0.06)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="container-wide flex h-16 items-center justify-between px-6">
         <Logo />
 
         <nav aria-label="Primary" className="hidden md:block">
@@ -74,7 +74,7 @@ export function SiteHeader() {
         hidden={!open}
         className="border-t border-border bg-background md:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+        <ul className="container-wide flex flex-col gap-1 px-6 py-4">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link

@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Globe, LayoutDashboard, Monitor } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
+import { MediaImage } from '@/components/site/media-image'
 import { Eyebrow, SectionHeading } from '@/components/site/section'
+import { images } from '@/lib/media'
 import { AdminMockup, OrderingMockup, PosMockup, SampleBadge } from '@/components/rasoix/mockups'
 import { rasoix, rasoixBenefits, rasoixFlow, rasoixModules, rasoixPillars } from '@/lib/rasoix'
 import { cn } from '@/lib/utils'
@@ -74,10 +76,9 @@ function PlatformHub() {
 
 export function RasoixHero() {
   return (
-    <section className="bg-hero relative overflow-hidden border-b border-border">
-      <div aria-hidden="true" className="bg-grid mask-fade absolute inset-0 opacity-60" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col gap-7 lg:col-span-6">
+    <section className="relative overflow-hidden border-b border-border">
+      <div className="container-wide grid lg:grid-cols-12 lg:min-h-[min(78vh,720px)]">
+        <div className="flex flex-col justify-center gap-7 px-6 py-14 lg:col-span-5 lg:px-10 lg:py-16">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
             <ol className="flex items-center gap-2">
               <li>
@@ -93,7 +94,7 @@ export function RasoixHero() {
               </li>
             </ol>
           </nav>
-          <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
             One connected platform for modern restaurant operations.
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -108,8 +109,19 @@ export function RasoixHero() {
             A product developed by <span className="text-foreground">JB3 Digi Solution</span>.
           </p>
         </div>
-        <div className="lg:col-span-6">
-          <PlatformHub />
+        <div className="flex flex-col gap-4 bg-muted/40 px-6 py-8 lg:col-span-7 lg:px-10 lg:py-10">
+          <MediaImage
+            src={images.rasoixHero}
+            alt="Restaurant interior representing hospitality technology powered by RasoiX"
+            className="min-h-[220px] rounded-sm"
+            overlay="blue"
+          />
+          <SampleBadge />
+          <AdminMockup />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <PosMockup />
+            <OrderingMockup />
+          </div>
         </div>
       </div>
     </section>

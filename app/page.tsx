@@ -1,10 +1,9 @@
 import { Hero } from '@/components/home/hero'
 import { TechCapabilities } from '@/components/home/tech-capabilities'
-import { ServicesOverview } from '@/components/home/services-overview'
-import { Challenges } from '@/components/home/challenges'
+import { FeaturedServices } from '@/components/home/featured-services'
 import { RasoixShowcase } from '@/components/home/rasoix-showcase'
-import { AiApproach } from '@/components/home/ai-approach'
-import { Engagement } from '@/components/home/engagement'
+import { HomeApproach } from '@/components/home/home-approach'
+import { HomeAbout } from '@/components/home/home-about'
 import { CtaSection } from '@/components/site/section'
 
 export default function HomePage() {
@@ -12,11 +11,10 @@ export default function HomePage() {
     <>
       <Hero />
       <TechCapabilities />
-      <ServicesOverview />
+      <FeaturedServices />
       <RasoixShowcase />
-      <Challenges />
-      <AiApproach />
-      <Engagement />
+      <HomeApproach />
+      <HomeAbout />
       <CtaSection />
     </>
   )

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
-import { PageHero, CtaSection } from '@/components/site/section'
+import { CtaSection } from '@/components/site/section'
+import { PageHeroMedia } from '@/components/site/page-hero-media'
 import { ServiceDetail } from '@/components/services/service-detail'
+import { images } from '@/lib/media'
 import { services } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -14,14 +16,18 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
+      <PageHeroMedia
         eyebrow="Services"
         title="Technology services that move your business forward"
         description="Six connected practices covering strategy, AI, engineering, cloud, and quality — so you can work with one partner from first idea to dependable production system."
+        imageSrc={images.servicesHero}
+        imageAlt="Technology professionals collaborating in a modern workspace"
+        ctaHref="/contact"
+        ctaLabel="Discuss your project"
       />
 
-      <nav aria-label="Service sections" className="sticky top-16 z-40 border-b border-border bg-card/90 backdrop-blur-md">
-        <ul className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-6 py-3">
+      <nav aria-label="Service sections" className="sticky top-16 z-40 border-b border-border bg-card/95 backdrop-blur-md">
+        <ul className="container-wide flex gap-1 overflow-x-auto px-6 py-3">
           {services.map((s) => (
             <li key={s.slug} className="shrink-0">
               <a
@@ -35,9 +41,9 @@ export default function ServicesPage() {
         </ul>
       </nav>
 
-      <div className="mx-auto max-w-6xl px-6">
-        {services.map((service) => (
-          <ServiceDetail key={service.slug} service={service} />
+      <div className="container-wide px-6">
+        {services.map((service, index) => (
+          <ServiceDetail key={service.slug} service={service} index={index} />
         ))}
       </div>
 

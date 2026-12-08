@@ -5,7 +5,7 @@ import { navLinks, services, siteConfig } from '@/lib/site'
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-12">
+      <div className="container-wide grid gap-12 px-6 py-16 md:grid-cols-12">
         <div className="flex flex-col gap-4 md:col-span-12 lg:col-span-5">
           <Logo />
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -74,7 +74,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-wide flex flex-col gap-2 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>

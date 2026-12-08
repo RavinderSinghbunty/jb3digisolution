@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { PageHero } from '@/components/site/section'
+import { PageHeroMedia } from '@/components/site/page-hero-media'
 import { ContactForm } from '@/components/contact/contact-form'
+import { images } from '@/lib/media'
 import { siteConfig } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -23,14 +24,17 @@ export default function ContactPage() {
   const { emails, phone, address } = siteConfig.contact
   return (
     <>
-      <PageHero
+      <PageHeroMedia
         eyebrow="Contact"
         title="Let's talk about what you're working on"
         description="Reach out to discuss a project, a consulting engagement, or a technology challenge. We'll listen first, then help you understand your options and practical next steps."
+        imageSrc={images.contactHero}
+        imageAlt="Communication and collaboration representing client conversations"
+        imagePosition="left"
       />
 
-      <section className="px-6 py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+      <section className="section-pad">
+        <div className="container-wide grid gap-12 lg:grid-cols-12">
           <aside className="flex flex-col gap-10 lg:col-span-4">
             <div className="flex flex-col gap-4">
               <h2 className="text-lg font-semibold tracking-tight">Good reasons to get in touch</h2>
@@ -46,7 +50,7 @@ export default function ContactPage() {
 
             <div className="flex flex-col gap-4">
               <h2 className="text-lg font-semibold tracking-tight">Direct contact</h2>
-              <dl className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
+              <dl className="flex flex-col divide-y divide-border rounded-sm border border-border bg-card">
                 <div className="flex items-start gap-4 p-5">
                   <Mail className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div className="flex min-w-0 flex-col gap-1">

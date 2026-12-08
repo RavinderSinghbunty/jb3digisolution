@@ -11,6 +11,7 @@
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-cyan-accent: var(--cyan-accent);
+  --color-violet-accent: var(--violet-accent);
   --color-soft-blue: var(--soft-blue);
 
   --color-ring: var(--ring);
@@ -41,7 +42,7 @@
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
+  --background: #f7f8fc;
   --surface: #ffffff;
   --foreground: #101828;
   --card: #ffffff;
@@ -53,7 +54,7 @@
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
   --secondary-foreground: #101828;
-  --muted: #f1f5f9;
+  --muted: #eef2f8;
   --muted-foreground: #475569;
   --accent: #eaf2ff;
   --accent-foreground: #1d4ed8;
@@ -61,10 +62,11 @@
   --border: #e2e8f0;
   --input: #e2e8f0;
   --ring: #2563eb;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --navy: #0b1224;
   --navy-foreground: #f8fafc;
   --cyan-accent: #06b6d4;
+  --violet-accent: #7c3aed;
   --soft-blue: #eaf2ff;
 }
 
@@ -83,8 +85,8 @@
 @layer utilities {
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(16 24 40 / 3.5%) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(16 24 40 / 3.5%) 1px, transparent 1px);
+      linear-gradient(to right, rgb(16 24 40 / 3%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 24 40 / 3%) 1px, transparent 1px);
     background-size: 48px 48px;
   }
   .bg-grid-light {
@@ -93,36 +95,37 @@
       linear-gradient(to bottom, rgb(255 255 255 / 6%) 1px, transparent 1px);
     background-size: 48px 48px;
   }
-  .bg-hero {
-    background-image:
-      radial-gradient(ellipse 80% 60% at 70% -10%, rgb(37 99 235 / 12%), transparent 55%),
-      radial-gradient(ellipse 50% 40% at 10% 90%, rgb(6 182 212 / 8%), transparent 50%),
-      linear-gradient(180deg, var(--soft-blue) 0%, var(--background) 72%);
-  }
   .bg-navy-section {
     background-color: var(--navy);
     background-image:
-      radial-gradient(ellipse 70% 50% at 100% 0%, rgb(37 99 235 / 18%), transparent 55%),
-      radial-gradient(ellipse 50% 40% at 0% 100%, rgb(6 182 212 / 12%), transparent 50%);
+      radial-gradient(ellipse 70% 50% at 100% 0%, rgb(37 99 235 / 20%), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgb(124 58 237 / 14%), transparent 50%);
   }
   .gradient-text {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 45%, #06b6d4 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 40%, #06b6d4 70%, #7c3aed 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .bg-hero {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% -10%, rgb(37 99 235 / 10%), transparent 55%),
+      linear-gradient(180deg, var(--soft-blue) 0%, var(--background) 80%);
   }
   .mask-fade {
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
   .shadow-card {
-    box-shadow:
-      0 1px 2px rgb(16 24 40 / 4%),
-      0 8px 24px rgb(16 24 40 / 6%);
+    box-shadow: 0 8px 30px rgb(16 24 40 / 8%);
   }
   .shadow-card-hover {
-    box-shadow:
-      0 2px 4px rgb(16 24 40 / 5%),
-      0 12px 32px rgb(37 99 235 / 10%);
+    box-shadow: 0 14px 40px rgb(37 99 235 / 12%);
+  }
+  .section-pad {
+    @apply px-6 py-20 md:py-28;
+  }
+  .container-wide {
+    @apply mx-auto max-w-[1400px];
   }
 }
 
